@@ -1,0 +1,12 @@
+[Unit]
+Description=Accès SSH : filtre du réseau local
+ConditionPathExists=/etc/acces-ssh/mode
+Wants=network-pre.target
+Before=network-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/acces-ssh/aide appliquer
+
+[Install]
+WantedBy=multi-user.target

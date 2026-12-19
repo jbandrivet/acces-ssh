@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Accès SSH
+Comment=Activer ou désactiver l'accès SSH à cet ordinateur
+Exec=/usr/bin/acces-ssh
+Icon=acces-ssh
+Terminal=false
+Categories=Settings;
+Keywords=ssh;accès;distance;réseau;connexion;
+StartupWMClass=acces-ssh

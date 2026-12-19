@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Accès SSH</vendor>
+  <icon_name>acces-ssh</icon_name>
+
+  <!-- Fermer ne demande rien à la personne devant l'écran ; ouvrir demande le mot de passe. -->
+  <action id="org.accesssh.desactiver">
+    <description>Disable SSH access</description>
+    <description xml:lang="fr">Désactiver l'accès SSH</description>
+    <message>Authentication is required: disable SSH access</message>
+    <message xml:lang="fr">Mot de passe nécessaire pour désactiver l'accès SSH</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/acces-ssh/aide</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">desactiver</annotate>
+  </action>
+  <action id="org.accesssh.local">
+    <description>Open SSH access to the local network</description>
+    <description xml:lang="fr">Ouvrir l'accès SSH au réseau local</description>
+    <message>Authentication is required: open SSH access to the local network</message>
+    <message xml:lang="fr">Mot de passe nécessaire pour ouvrir l'accès SSH au réseau local</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/acces-ssh/aide</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">local</annotate>
+  </action>
+  <action id="org.accesssh.distant">
+    <description>Open SSH access to everyone</description>
+    <description xml:lang="fr">Ouvrir l'accès SSH à distance</description>
+    <message>Authentication is required: open SSH access to everyone</message>
+    <message xml:lang="fr">Mot de passe nécessaire pour ouvrir l'accès SSH à distance</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/acces-ssh/aide</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">distant</annotate>
+  </action>
+</policyconfig>
