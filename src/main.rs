@@ -229,7 +229,7 @@ impl Appli {
                 ui.label(petit("Les connexions en cours sont coupées. Le réglage reste au redémarrage.".into(), GRIS));
             }
             None => {
-                ui.label(petit("SSH est ouvert avec le réglage d'origine d'Ubuntu : réseau local et Internet, mot de passe accepté. Choisissez une des lignes.".into(), GRIS));
+                ui.label(petit("SSH est ouvert avec le réglage d'origine : réseau local et Internet, mot de passe accepté. Choisissez une des lignes.".into(), GRIS));
             }
         }
     }

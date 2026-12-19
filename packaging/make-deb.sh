@@ -9,11 +9,27 @@ ARCH=$(dpkg --print-architecture)
 DEB="${PKG}_${VERSION}_${ARCH}.deb"
 ROOT=target/deb/$PKG
 
-cargo build --release
+# Compilé dans Ubuntu 22.04 (Docker) : fait sur un système récent, le programme
+# ne se lancerait pas sur les plus anciens.
+GLIBC_MAX=2.35
+BIN=target/ubuntu2204/release
+docker build -q -t acces-ssh-construction packaging/ >/dev/null
+mkdir -p "$HOME/.cargo/registry"
+docker run --rm --user "$(id -u):$(id -g)" \
+    -v "$PWD:/projet" -w /projet \
+    -v "$HOME/.cargo/registry:/cargo/registry" \
+    -e CARGO_HOME=/cargo -e CARGO_TARGET_DIR=target/ubuntu2204 \
+    -e RUSTFLAGS="--remap-path-prefix=/cargo=cargo" \
+    -e PATH=/opt/rust/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    acces-ssh-construction /opt/rust/bin/cargo build --release --locked
 rm -rf "$ROOT"
-GLIBC=$(objdump -T target/release/acces-ssh target/release/acces-ssh-aide | grep -o 'GLIBC_[0-9.]*' | sed 's/GLIBC_//' | sort -Vu | tail -1)
-install -Dm755 target/release/acces-ssh "$ROOT/usr/bin/acces-ssh"
-install -Dm755 target/release/acces-ssh-aide "$ROOT/usr/libexec/acces-ssh/aide"
+GLIBC=$(objdump -T "$BIN/acces-ssh" "$BIN/acces-ssh-aide" | awk '$2 != "w"' | grep -o 'GLIBC_[0-9.]*' | sed 's/GLIBC_//' | sort -Vu | tail -1)
+if [ "$(printf '%s\n%s\n' "$GLIBC" "$GLIBC_MAX" | sort -V | tail -1)" != "$GLIBC_MAX" ]; then
+    echo "Le programme exige la glibc $GLIBC (maximum voulu : $GLIBC_MAX)" >&2
+    exit 1
+fi
+install -Dm755 "$BIN/acces-ssh" "$ROOT/usr/bin/acces-ssh"
+install -Dm755 "$BIN/acces-ssh-aide" "$ROOT/usr/libexec/acces-ssh/aide"
 install -Dm755 packaging/50-acces-ssh "$ROOT/usr/lib/NetworkManager/dispatcher.d/50-acces-ssh"
 install -Dm644 packaging/acces-ssh.service "$ROOT/usr/lib/systemd/system/acces-ssh.service"
 install -Dm644 packaging/org.accesssh.policy "$ROOT/usr/share/polkit-1/actions/org.accesssh.policy"
@@ -40,7 +56,7 @@ Section: admin
 Priority: optional
 Architecture: $ARCH
 Installed-Size: $(du -sk "$ROOT/usr" | cut -f1)
-Depends: libc6 (>= $GLIBC), libgcc-s1, libgl1, libegl1, libxkbcommon0, libwayland-client0, libwayland-cursor0, libwayland-egl1, libx11-6, libxcursor1, libxrandr2, libxi6, openssh-server, nftables, iproute2, procps, pkexec, polkitd
+Depends: libc6 (>= $GLIBC), libgcc-s1, libgl1, libegl1, libxkbcommon0, libxkbcommon-x11-0, libx11-xcb1, libxcb1, libwayland-client0, libwayland-cursor0, libwayland-egl1, libx11-6, libxcursor1, libxrandr2, libxi6, openssh-server, nftables, iproute2, procps, pkexec, polkitd
 Recommends: fonts-dejavu-core, network-manager, mes-adresses-ip
 Maintainer: Jean-Baptiste Andrivet <jbandrivet@users.noreply.github.com>
 Description: activer ou désactiver l'accès SSH à l'ordinateur

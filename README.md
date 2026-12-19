@@ -1,6 +1,6 @@
 # Accès SSH
 
-Petite fenêtre pour Ubuntu qui ouvre ou ferme l'accès SSH à l'ordinateur :
+Petite fenêtre pour Linux qui ouvre ou ferme l'accès SSH à l'ordinateur :
 
 - **Désactivé** : SSH est arrêté et les connexions en cours sont coupées ;
 - **Réseau local seulement** : les appareils du même réseau (et d'un VPN relié) ;
@@ -21,7 +21,14 @@ sont enlevées ; SSH reste démarré ou arrêté, comme il était.
 
 ## Installer
 
-Il faut Ubuntu 26.04 ou plus récent, sur un PC 64 bits (amd64).
+Pour les PC 64 bits (amd64) avec :
+
+- Ubuntu 22.04 ou plus récent ;
+- Debian 12 ou plus récent ;
+- les systèmes faits à partir de ceux-là, comme Linux Mint 21 ou Zorin OS 17.
+
+Essayé sur Ubuntu 22.04, 24.04 et 26.04, Debian 12 et 13. Pas de paquet pour
+Fedora, Arch ou Raspberry Pi.
 
 Télécharger le `.deb` de la [dernière version](https://github.com/jbandrivet/acces-ssh/releases/latest), puis :
 
@@ -30,6 +37,9 @@ Télécharger le `.deb` de la [dernière version](https://github.com/jbandrivet/
 Le programme apparaît ensuite dans le menu sous le nom « Accès SSH ».
 
 ## Fabriquer le paquet
+
+Il faut Docker : le programme est compilé dans Ubuntu 22.04, pour marcher aussi
+sur les systèmes plus anciens que celui qui fabrique.
 
     packaging/make-deb.sh
 

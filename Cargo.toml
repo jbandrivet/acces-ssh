@@ -1,6 +1,6 @@
 [package]
 name = "acces-ssh"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 description = "Activer ou désactiver l'accès SSH à l'ordinateur, en local ou à distance"
 license = "GPL-3.0-or-later"
